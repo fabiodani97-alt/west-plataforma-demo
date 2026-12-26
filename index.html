@@ -639,8 +639,25 @@ const mc = (prompt, options, answer, explain, extra = {}) => ({ type: 'mc', prom
 const typed = (prompt, answers, explain, extra = {}) => ({ type: 'type', prompt, answers, explain, ...extra });
 const fill = (prompt, bank, answers, explain, extra = {}) => ({ type: 'fill', prompt, bank, answers, explain, ...extra });
 
-/* nenhuma aventura de exemplo: o professor cria a primeira do zero (cada aventura tem capa, 4 broches, vídeo e perguntas com áudio e imagem) */
-const ADVENTURES = [];
+/* aventura de boas-vindas criada para a abertura da escola: 12 perguntas em inglês com áudio (voz do navegador) e alternativas A-D */
+const ADVENTURES = [
+  { id: 'adv-welcome', name: 'Welcome to West!', themeId: 'padrao', look: 'purple', cover: '', badges: { part: '', bronze: '', silver: '', gold: '' }, status: 'published', closes: '', video: null,
+    instructions: 'Listen to each question and choose the correct answer. Welcome to West!',
+    questions: [
+      mc('What color is the West logo?', ['Blue and green', 'Purple and orange', 'Red and yellow', 'Black and white'], 1, 'The West logo is purple and orange.', { audio: 'What color is the West logo?' }),
+      mc('What is the name of our mascot?', ['Wester', 'Buddy', 'Max', 'Leo'], 0, 'Our mascot is Wester. You are a Wester too!', { audio: 'What is the name of our mascot?' }),
+      mc('Who is the teacher and CEO of West?', ['Teacher Ana', 'Teacher Carlos', 'Teacher Wesley', 'Teacher Maria'], 2, 'Teacher Wesley is the CEO of West English School.', { audio: 'Who is the teacher and C E O of West?' }),
+      mc('What does the West compass point to?', ['The beach', 'Fluency in English', 'The supermarket', 'The airport'], 1, 'West is the compass that guides you to fluency in English.', { audio: 'What does the West compass point to?' }),
+      mc('Which material do we use in class?', ['Oxford', 'A newspaper', 'Comic books only', 'No material'], 0, 'We use international Oxford material.', { audio: 'Which material do we use in class?' }),
+      mc('How do you say "bem-vindo" in English?', ['Goodbye', 'Thank you', 'Welcome', 'Please'], 2, '"Bem-vindo" in English is "Welcome".', { audio: 'How do you say bem-vindo in English?' }),
+      mc('What do you say when you meet your teacher in the morning?', ['Good night', 'Good morning', 'See you later', 'Happy birthday'], 1, 'In the morning we say "Good morning".', { audio: 'What do you say when you meet your teacher in the morning?' }),
+      mc('Which day is the free class at West?', ['Monday', 'Wednesday', 'Saturday', 'Friday'], 3, 'The free class is on Friday.', { audio: 'Which day is the free class at West?' }),
+      mc('Complete: "I ___ a Wester!"', ['is', 'are', 'am', 'be'], 2, 'With "I" we use "am": I am a Wester!', { audio: 'Complete the sentence: I blank a Wester!' }),
+      mc('What do students win in the games?', ['Money', 'Points and WesterCoins', 'Cars', 'Houses'], 1, 'Students win points for the ranking and WesterCoins to spend.', { audio: 'What do students win in the games?' }),
+      mc('Which word means "escola" in English?', ['House', 'Book', 'School', 'Teacher'], 2, '"Escola" in English is "school".', { audio: 'Which word means escola in English?' }),
+      mc('What is the best way to learn English at West?', ['Never speak', 'Speak, play and practice every class', 'Only sleep in class', 'Stay at home'], 1, 'Conversation, connection and achievement: speak and practice!', { audio: 'What is the best way to learn English at West?' }),
+    ] },
+];
 
 const PRACTICE = [
   { id: 'pr-be', title: 'Verb to Be', subject: 'Grammar', level: 1, status: 'published', instructions: 'Choose the correct form of the verb to be.', questions: [
