@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#2B0D3F">
+<link rel="icon" href="data:,">
+<title>Ouça e Toque — West</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+      /* ============ West · jogos — base do manual de identidade (MIV) ============
+         Cores: #4E1873 #641572 #E65500 #000000 #3A3C3E #F6F5F4 (+ tons derivados do roxo)
+         Fontes: Gotham (texto) e Practish (títulos e números); Montserrat como reserva.
+         Regras: setas sempre pra ESQUERDA; botão laranja leva texto PRETO. */
+      :root {
+        --roxo: #4E1873;
+        --roxo2: #641572;
+        --roxo-esc: #371151;
+        --roxo-med: #3C1059;
+        --roxo-prof: #2B0D3F;
+        --laranja: #E65500;
+        --preto: #000000;
+        --cinza: #3A3C3E;
+        --claro: #F6F5F4;
+        --lilas: #EAE4EE;
+        --font-body: 'Gotham', 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        --font-display: 'Practish', 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        color-scheme: dark;
+      }
+      * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+      html, body { margin: 0; padding: 0; height: 100%; }
+      body {
+        font-family: var(--font-body);
+        color: var(--claro);
+        background:
+          radial-gradient(circle at 12% 88%, rgba(230, 85, 0, 0.16) 0, rgba(230, 85, 0, 0) 34%),
+          radial-gradient(circle at 88% 70%, rgba(100, 21, 114, 0.22) 0, rgba(100, 21, 114, 0) 38%),
+          radial-gradient(rgba(246, 245, 244, 0.07) 1.6px, transparent 1.7px),
+          linear-gradient(165deg, #4E1873 0%, #3C1059 52%, #2B0D3F 100%);
+        background-size: auto, auto, 26px 26px, auto;
+        background-color: #2B0D3F;
+        overflow: hidden;
+        overscroll-behavior: none;
+      }
+      button { font: inherit; color: inherit; cursor: pointer; }
+      button:focus-visible, input:focus-visible { outline: 3px solid var(--laranja); outline-offset: 2px; }
+      .app { height: 100%; max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; position: relative; }
+
+      /* faixa de cima: Wester + o que importa */
+      .cabeca {
+        flex: 0 0 auto; position: relative; z-index: 2;
+        padding: calc(8px + env(safe-area-inset-top, 0px)) 12px 10px;
+        background: linear-gradient(180deg, #4E1873 0%, #371151 100%);
+        border-radius: 0 0 24px 24px; border-bottom: 3px solid rgba(246, 245, 244, 0.32);
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5), inset 0 -4px 0 rgba(0, 0, 0, 0.22);
+      }
+      .linha-topo { display: flex; align-items: center; gap: 10px; }
+      .avatar {
+        flex: 0 0 auto; width: 52px; height: 52px; border-radius: 50%; object-fit: cover; display: block;
+        background: var(--claro); border: 3px solid var(--laranja); box-shadow: 0 5px 12px rgba(0, 0, 0, 0.5);
+      }
+      .fala {
+        flex: 1 1 auto; min-width: 0; margin: 0; padding: 7px 11px; border-radius: 14px;
+        background: rgba(0, 0, 0, 0.28); border: 2px solid rgba(246, 245, 244, 0.22);
+        font-size: 0.78rem; font-weight: 600; line-height: 1.3; color: var(--claro);
+        display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+      }
+      .fala b { font-family: var(--font-display); color: var(--laranja); font-weight: 800; }
+      .chips { display: flex; gap: 8px; margin-top: 8px; }
+      .chip {
+        flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+        padding: 3px 4px 4px; border-radius: 14px; background: rgba(0, 0, 0, 0.26); border: 2px solid rgba(246, 245, 244, 0.2);
+      }
+      .chip strong { font-family: var(--font-display); font-size: 1.35rem; line-height: 1.05; color: var(--laranja); font-weight: 800; }
+      .chip span { font-size: 0.6rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: rgba(246, 245, 244, 0.9); }
+
+      /* botões: laranja = texto preto */
+      .btn-laranja {
+        border: 0; border-radius: 18px; padding: 12px 20px; min-height: 48px;
+        background: var(--laranja); color: var(--preto);
+        font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; letter-spacing: 0.01em;
+        box-shadow: 0 5px 0 rgba(0, 0, 0, 0.38), 0 10px 22px rgba(0, 0, 0, 0.3);
+        transition: transform 0.08s, box-shadow 0.08s;
+      }
+      .btn-laranja:active { transform: translateY(4px); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.38); }
+      .btn-claro {
+        border: 2px solid rgba(246, 245, 244, 0.55); border-radius: 14px; padding: 6px 12px; min-height: 40px;
+        background: rgba(246, 245, 244, 0.1); color: var(--claro);
+        font-family: var(--font-display); font-weight: 800; font-size: 0.8rem; letter-spacing: 0.02em;
+      }
+      .btn-claro:active { transform: scale(0.95); }
+
+      /* janela (vitória etc.) */
+      .overlay {
+        position: fixed; inset: 0; z-index: 40; display: none; align-items: center; justify-content: center; padding: 16px;
+        background: rgba(43, 13, 63, 0.82);
+      }
+      .overlay.on { display: flex; }
+      .caixa {
+        width: min(440px, 100%); max-height: 94dvh; overflow: auto; text-align: center; padding: 22px 18px 20px;
+        border-radius: 28px; border: 3px solid var(--laranja);
+        background: linear-gradient(180deg, #4E1873 0%, #371151 100%);
+        box-shadow: inset 0 0 0 3px rgba(246, 245, 244, 0.12), 0 16px 40px rgba(0, 0, 0, 0.55);
+        animation: sobe 0.3s ease;
+      }
+      .caixa .avatar-grande { width: 88px; height: 88px; margin: 0 auto 6px; border-radius: 50%; border: 4px solid var(--laranja); background: var(--claro); display: block; object-fit: cover; }
+      .caixa h2 { margin: 4px 0 2px; font-family: var(--font-display); font-weight: 800; font-size: 1.6rem; line-height: 1.1; color: var(--claro); }
+      .caixa p { margin: 4px 0; font-size: 0.92rem; font-weight: 600; color: rgba(246, 245, 244, 0.92); line-height: 1.4; }
+      @keyframes sobe { from { opacity: 0; transform: translateY(14px) scale(0.97); } to { opacity: 1; transform: none; } }
+
+      canvas#confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
+      @media (prefers-reduced-motion: reduce) { * { animation-duration: 0.01s !important; transition-duration: 0.01s !important; } }
+
+
+      /* ===== Ouça e Toque ===== */
+      .miolo { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding: 12px 12px calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+      .ouvir { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; text-align: left; padding: 10px 16px; min-height: 58px; }
+      .ouvir svg { flex: 0 0 28px; width: 28px; height: 28px; display: block; }
+      .ouvir b { display: block; font-family: var(--font-display); font-size: 1.2rem; font-weight: 800; line-height: 1.1; }
+      .ouvir small { display: block; font-family: var(--font-body); font-size: 0.7rem; font-weight: 700; opacity: 0.8; margin-top: 1px; }
+      .ouvir.speaking { animation: pulsa 0.6s ease infinite alternate; }
+      @keyframes pulsa { from { box-shadow: 0 5px 0 rgba(0, 0, 0, 0.38), 0 0 0 0 rgba(230, 85, 0, 0.7); } to { box-shadow: 0 5px 0 rgba(0, 0, 0, 0.38), 0 0 0 12px rgba(230, 85, 0, 0); } }
+
+      .pergunta { flex: 0 0 auto; padding: 11px 14px 12px; border-radius: 20px; text-align: center; background: rgba(0, 0, 0, 0.28); border: 2px solid rgba(246, 245, 244, 0.22); }
+      .pergunta .q { font-family: var(--font-display); font-size: 1.08rem; font-weight: 800; line-height: 1.2; }
+      .pergunta .sentence { margin-top: 6px; font-family: var(--font-display); font-size: 1.3rem; font-weight: 800; line-height: 1.2; }
+      .pergunta .sentence b { color: var(--laranja); }
+      .pergunta .sentence-pt { margin-top: 3px; font-size: 0.85rem; font-weight: 700; color: var(--lilas); line-height: 1.3; }
+
+      .opcoes { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 10px; }
+      .opt {
+        position: relative; min-width: 0; min-height: 0; padding: 8px 6px 6px; border-radius: 22px; cursor: pointer;
+        background: var(--claro); color: var(--roxo); border: 4px solid transparent;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+        box-shadow: 0 5px 0 rgba(0, 0, 0, 0.32), 0 10px 18px rgba(0, 0, 0, 0.3); transition: transform 0.12s, opacity 0.15s;
+      }
+      .opt:active { transform: scale(0.96); }
+      .opt .emoji { font-size: clamp(34px, min(10.5vw, 7.5dvh), 58px); line-height: 1.2; display: flex; align-items: center; justify-content: center; white-space: nowrap; letter-spacing: -0.05em; min-height: 1.3em; }
+      /* Cena literal: emojis combinados/sobrepostos mostrando a ação da frase */
+      /* emoji do tamanho do cartão: quanto mais figuras na cena, menores (n = quantidade) */
+      @supports (container-type: size) {
+        .opt { container-type: size; }
+        .opt .emoji { font-size: min(calc(78cqw / (var(--n, 2) * 1.1)), 36cqh); }
+      }
+      .scene { position: relative; display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
+      .scene .base { font-size: 1.4em; }
+      .scene-mouth { transform: translateX(-.28em); }
+      .scene .at-mouth { position: absolute; right: -.62em; top: .3em; font-size: .72em; }
+      .scene .drop { position: absolute; right: -.95em; top: -.12em; font-size: .5em; }
+      .scene .in-front { position: absolute; left: 50%; bottom: -.42em; transform: translateX(-50%); font-size: .8em; }
+      .scene .at-door { position: absolute; left: 50%; bottom: -.08em; transform: translateX(-50%); font-size: .74em; }
+      .scene .on-tree { position: absolute; left: 50%; top: .02em; transform: translateX(-82%); font-size: .64em; }
+      .scene .in-water { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -72%); font-size: .8em; }
+      .opt .word { font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; color: var(--roxo); visibility: hidden; line-height: 1.1; }
+      .opt.reveal .word { visibility: visible; }
+      .opt.right { border-color: var(--laranja); animation: pula 0.45s ease; box-shadow: 0 0 0 4px rgba(230, 85, 0, 0.35), 0 5px 0 rgba(0, 0, 0, 0.32); }
+      .opt.wrong { border-color: var(--cinza); background: var(--lilas); animation: balanca 0.4s ease; }
+      .opt.right::after, .opt.wrong::after { content: ""; position: absolute; top: 6px; left: 6px; width: 26px; height: 26px; background-size: contain; background-repeat: no-repeat; }
+      .opt.right::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%23E65500'/%3E%3Cpath d='M6.5 12.5l3.8 3.8 7.2-7.6' fill='none' stroke='%23000000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+      .opt.wrong::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%233A3C3E'/%3E%3Cpath d='M8 8l8 8M16 8l-8 8' fill='none' stroke='%23F6F5F4' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"); }
+      .opt.dim { opacity: 0.45; }
+      @keyframes pula { 0% { transform: scale(1); } 40% { transform: scale(1.06); } 100% { transform: scale(1); } }
+      @keyframes balanca { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+      .feedback { flex: 0 0 auto; min-height: 26px; margin: 0; text-align: center; font-family: var(--font-display); font-size: 1.05rem; font-weight: 800; line-height: 1.25; color: var(--claro); }
+      .feedback.good { color: var(--laranja); }
+      .feedback.bad { color: var(--lilas); }
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="app">
+
+  <header class="cabeca">
+    <div class="linha-topo">
+      <img class="avatar" src="data:image/webp;base64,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" alt="Wester">
+      <p class="fala" id="bubbleText" aria-live="polite">Eu falo uma frase em inglês. Leia a pergunta e toque na cena que mostra a frase. Listen carefully!</p>
+      <button class="btn-claro" id="lsAgain" type="button">Zerar placar</button>
+    </div>
+    <div class="chips">
+      <div class="chip"><strong id="lsRight">0</strong><span>Acertos</span></div>
+      <div class="chip"><strong id="lsWrong">0</strong><span>Erros</span></div>
+      <div class="chip"><strong id="lsStreak">0</strong><span>Sequência</span></div>
+    </div>
+  </header>
+
+  <main class="miolo">
+    <button class="btn-laranja ouvir" id="listenBtn" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5v5h3.8L12 19V5L6.8 9.5H3z" fill="#000000"/><path d="M15.5 8.6a4.6 4.6 0 0 1 0 6.8M18.2 6a8.4 8.4 0 0 1 0 12" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round"/></svg>
+      <span><b>Ouvir a frase</b><small>toque pra ouvir de novo quantas vezes quiser</small></span>
+    </button>
+    <section class="pergunta" aria-live="polite">
+      <div class="q" id="lsQuestion">…</div>
+      <div class="sentence" id="lsSentence"></div>
+      <div class="sentence-pt" id="lsSentencePt"></div>
+    </section>
+    <div class="opcoes" id="lsOptions"></div>
+    <p class="feedback" id="lsFeedback" aria-live="polite"></p>
+  </main>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var WORDS = [
+    {en:"apple", pt:"maçã",    emoji:"🍎"},
+    {en:"dog",   pt:"cachorro",emoji:"🐶"},
+    {en:"cat",   pt:"gato",    emoji:"🐱"},
+    {en:"car",   pt:"carro",   emoji:"🚗"},
+    {en:"house", pt:"casa",    emoji:"🏠"},
+    {en:"book",  pt:"livro",   emoji:"📖"},
+    {en:"sun",   pt:"sol",     emoji:"☀️"},
+    {en:"moon",  pt:"lua",     emoji:"🌙"},
+    {en:"fish",  pt:"peixe",   emoji:"🐟"},
+    {en:"bird",  pt:"pássaro", emoji:"🐦"},
+    {en:"tree",  pt:"árvore",  emoji:"🌳"},
+    {en:"ball",  pt:"bola",    emoji:"⚽"},
+    {en:"water", pt:"água",    emoji:"💧"},
+    {en:"milk",  pt:"leite",   emoji:"🥛"},
+    {en:"bread", pt:"pão",     emoji:"🍞"},
+    {en:"bike",  pt:"bicicleta",emoji:"🚲"},
+    {en:"school",pt:"escola",  emoji:"🏫"}
+  ];
+  function word(en){ return WORDS.filter(function(w){return w.en===en;})[0]; }
+
+  /* Frase inteira + pergunta em português + CENA LITERAL da frase:
+     a opção mostra a ação acontecendo (alguém bebendo água, o pássaro
+     sentado na árvore...), nunca o objeto solto. sceneHtml sobrepõe
+     emojis quando a cena pede (comida na boca, pássaro na copa...). */
+  var SENTENCES = [
+    {en:"I walk with my dog.",      pt:"Eu passeio com meu cachorro.", q:"Você vai passear com o quê?",        answer:"dog",
+     scene:"🚶🐕"},
+    {en:"I eat an apple.",          pt:"Eu como uma maçã.",            q:"O que você come?",                   answer:"apple",
+     scene:"🧑🍎", sceneHtml:'<span class="scene scene-mouth"><span>🧑</span><span class="at-mouth">🍎</span></span>'},
+    {en:"I drink water.",           pt:"Eu bebo água.",                q:"O que você bebe?",                   answer:"water",
+     scene:"🧑🥤💧", sceneHtml:'<span class="scene scene-mouth"><span>🧑</span><span class="at-mouth">🥤</span><span class="drop">💧</span></span>'},
+    {en:"I drive my car.",          pt:"Eu dirijo meu carro.",         q:"O que você dirige?",                 answer:"car",
+     scene:"🧑🚗💨"},
+    {en:"I read a book.",           pt:"Eu leio um livro.",            q:"O que você lê?",                     answer:"book",
+     scene:"🧑📖", sceneHtml:'<span class="scene"><span>🧑</span><span class="in-front">📖</span></span>'},
+    {en:"I live in a house.",       pt:"Eu moro em uma casa.",         q:"Onde você mora?",                    answer:"house",
+     scene:"🧑🏠", sceneHtml:'<span class="scene"><span class="base">🏠</span><span class="at-door">🧑</span></span>'},
+    {en:"I play with my cat.",      pt:"Eu brinco com meu gato.",      q:"Você brinca com quem?",              answer:"cat",
+     scene:"🧑🧶🐱"},
+    {en:"I play with a ball.",      pt:"Eu brinco com uma bola.",      q:"Você brinca com o quê?",             answer:"ball",
+     scene:"⛹️⚽"},
+    {en:"I see the sun.",           pt:"Eu vejo o sol.",               q:"O que você vê no céu de dia?",       answer:"sun",
+     scene:"👀☀️"},
+    {en:"I see the moon.",          pt:"Eu vejo a lua.",               q:"O que você vê no céu à noite?",      answer:"moon",
+     scene:"👀🌙"},
+    {en:"I ride my bike.",          pt:"Eu ando de bicicleta.",        q:"O que você pedala?",                 answer:"bike",
+     scene:"🚴💨"},
+    {en:"I go to school.",          pt:"Eu vou para a escola.",        q:"Para onde você vai?",                answer:"school",
+     scene:"🚶🎒🏫"},
+    {en:"The fish is in the water.",pt:"O peixe está na água.",        q:"Quem está na água?",                 answer:"fish", avoid:["water"],
+     scene:"🐟🌊", sceneHtml:'<span class="scene"><span class="base">🌊</span><span class="in-water">🐟</span></span>'},
+    {en:"The bird is in the tree.", pt:"O pássaro está na árvore.",    q:"Quem está na árvore?",               answer:"bird",
+     scene:"🐦🌳", sceneHtml:'<span class="scene"><span class="base">🌳</span><span class="on-tree">🐦</span></span>'},
+    {en:"I eat bread.",             pt:"Eu como pão.",                 q:"O que você come?",                   answer:"bread",
+     scene:"🧑🍞", sceneHtml:'<span class="scene scene-mouth"><span>🧑</span><span class="at-mouth">🍞</span></span>'},
+    {en:"I drink milk.",            pt:"Eu bebo leite.",               q:"O que você bebe?",                   answer:"milk",
+     scene:"🧑🥛", sceneHtml:'<span class="scene scene-mouth"><span>🧑</span><span class="at-mouth">🥛</span></span>'}
+  ];
+
+  var PRAISE = ["Very good!","Great job!","Excellent!","Perfect!","Awesome!","Well done!"];
+  var bubble = document.getElementById('bubbleText');
+  function sayBubble(t){ bubble.textContent = t; }
+  function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+  function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;} return a; }
+  /* o celular dá uma vibradinha (só onde o aparelho deixa; no iPhone não vibra) */
+  function vibrar(p){ try{ if(navigator.vibrate) navigator.vibrate(p); }catch(e){} }
+
+  var enVoice = null;
+  function loadVoices(){
+    if(!('speechSynthesis' in window)) return;
+    var vs = speechSynthesis.getVoices();
+    enVoice = vs.filter(function(v){return /^en[-_]US/i.test(v.lang);})[0]
+           || vs.filter(function(v){return /^en/i.test(v.lang);})[0] || null;
+  }
+  if('speechSynthesis' in window){ loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+  function speak(text, slow){
+    if(!('speechSynthesis' in window)) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US'; if(enVoice) u.voice = enVoice;
+    u.rate = slow ? 0.72 : 0.88; u.pitch = 1.05;
+    speechSynthesis.speak(u);
+  }
+
+  var cv = document.getElementById('confetti'), ctx = cv.getContext('2d'), pieces = [], raf = null;
+  function confetti(n){
+    cv.width = innerWidth; cv.height = innerHeight;
+    var colors = ['#E65500','#F6F5F4','#641572','#EAE4EE','#4E1873'];
+    for(var i=0;i<(n||120);i++) pieces.push({
+      x:Math.random()*cv.width, y:-20-Math.random()*cv.height*.4,
+      w:6+Math.random()*7, h:8+Math.random()*9, vy:2.2+Math.random()*3,
+      vx:-1.4+Math.random()*2.8, rot:Math.random()*Math.PI, vr:-.12+Math.random()*.24,
+      c:pick(colors)
+    });
+    if(!raf) tickConfetti();
+  }
+  function tickConfetti(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    pieces = pieces.filter(function(p){ return p.y < cv.height+30; });
+    pieces.forEach(function(p){
+      p.x+=p.vx; p.y+=p.vy; p.rot+=p.vr;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+      ctx.fillStyle=p.c; ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); ctx.restore();
+    });
+    if(pieces.length){ raf=requestAnimationFrame(tickConfetti); }
+    else { raf=null; ctx.clearRect(0,0,cv.width,cv.height); }
+  }
+
+  /* ===== JOGO 2: OUÇA E TOQUE — frase inteira ===== */
+  var lsOptions=document.getElementById('lsOptions'), lsFeedback=document.getElementById('lsFeedback'),
+      listenBtn=document.getElementById('listenBtn'),
+      lsQuestion=document.getElementById('lsQuestion'), lsSentence=document.getElementById('lsSentence'),
+      lsSentencePt=document.getElementById('lsSentencePt');
+  var elRight=document.getElementById('lsRight'), elWrong=document.getElementById('lsWrong'),
+      elStreak=document.getElementById('lsStreak');
+  var current=null, answering=false, right=0, wrong=0, streak=0, lastEn=null, nextTimer=null;
+
+  function newRound(){
+    answering=false; lsFeedback.textContent=''; lsFeedback.className='feedback';
+    var pool=SENTENCES.filter(function(s){return s.en!==lastEn;});
+    current=pick(pool); lastEn=current.en;
+    var avoid=current.avoid||[];
+    /* Erradas também são cenas literais de outras frases: comparação justa */
+    var distractors=shuffle(SENTENCES.filter(function(s){
+      return s!==current && avoid.indexOf(s.answer)===-1;
+    })).slice(0,3);
+    var opts=shuffle([current].concat(distractors));
+
+    lsQuestion.textContent=current.q;
+    showSentence();
+    lsOptions.innerHTML='';
+    opts.forEach(function(s){
+      var w=word(s.answer);
+      var b=document.createElement('button'); b.type='button'; b.className='opt';
+      b.innerHTML='<span class="emoji" aria-hidden="true">'+(s.sceneHtml||s.scene)+'</span><span class="word">'+w.en+'</span>';
+      b._w=w;
+      b.style.setProperty('--n', nEmoji(s));
+      b.addEventListener('click',function(){ choose(b); });
+      lsOptions.appendChild(b);
+    });
+    speakSentence();
+  }
+  /* quantas figuras tem a cena (pra ajustar o tamanho do emoji no cartão) */
+  function nEmoji(s){ return s.sceneHtml ? 1.5 : Array.from(s.scene.replace(/\uFE0F/g,'')).length; }
+  function speakSentence(slow){
+    if(!current) return;
+    listenBtn.classList.add('speaking');
+    speak(current.en, slow);
+    setTimeout(function(){ listenBtn.classList.remove('speaking'); },1400);
+  }
+  listenBtn.addEventListener('click',function(){ speakSentence(true); });
+
+  function showSentence(){
+    var answer=word(current.answer);
+    lsSentence.innerHTML='“'+current.en.replace(
+      new RegExp('\\b('+answer.en+')\\b','i'),'<b>$1</b>')+'”';
+    lsSentencePt.textContent=current.pt;
+  }
+
+  function choose(b){
+    if(answering) return;
+    answering=true;
+    var answer=word(current.answer);
+    var buttons=lsOptions.querySelectorAll('.opt');
+    buttons.forEach(function(x){ x.classList.add('reveal'); });
+    showSentence();
+    if(b._w.en===answer.en){
+      b.classList.add('right');
+      buttons.forEach(function(x){ if(x!==b) x.classList.add('dim'); });
+      right++; streak++;
+      lsFeedback.textContent=pick(PRAISE)+' '+current.scene+' '+answer.en+' = '+answer.pt;
+      lsFeedback.className='feedback good';
+      sayBubble(streak>=3 ? streak+" seguidas! You're on fire, Wester!" :
+                pick(PRAISE)+" Você entendeu a frase inteira!");
+      confetti(45);
+      vibrar([20,30,40]);
+      setTimeout(function(){ speak(current.en); },350);
+    }else{
+      b.classList.add('wrong'); streak=0; wrong++;
+      buttons.forEach(function(x){
+        if(x._w.en===answer.en) x.classList.add('right');
+        else if(x!==b) x.classList.add('dim');
+      });
+      lsFeedback.textContent='Quase! Era '+current.scene+' '+answer.en+' ('+answer.pt+')';
+      lsFeedback.className='feedback bad';
+      sayBubble("Almost! Quase lá — a frase era \""+current.en+"\" Ouve de novo e guarda ela!");
+      vibrar([40,40,40]);
+      setTimeout(function(){ speak(current.en, true); },350);
+    }
+    elRight.textContent=right; elWrong.textContent=wrong; elStreak.textContent=streak;
+    clearTimeout(nextTimer);
+    nextTimer=setTimeout(function(){
+      newRound();
+    },3200);
+  }
+  document.getElementById('lsAgain').addEventListener('click',function(){
+    right=0; wrong=0; streak=0;
+    elRight.textContent='0'; elWrong.textContent='0'; elStreak.textContent='0';
+    sayBubble("Placar zerado! Começando do zero. Let's go!");
+    clearTimeout(nextTimer);
+    newRound();
+  });
+  newRound();
+})();
+</script>
+</body>
+</html>
